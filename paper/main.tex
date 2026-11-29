@@ -70,6 +70,19 @@ TODO
 \label{sec:discussion}
 % Contribution: task-dependent gains, Table 9 reanalysis, selective calling,
 % and the missing fix/break table. Do not claim cost-effectiveness.
+Whether tool use helps depends on the task. With PaLM-540B, ReAct alone
+beats chain-of-thought prompting (CoT) on FEVER (60.9 vs.\ 56.3 accuracy)
+but falls slightly behind it on HotpotQA (27.4 vs.\ 29.4 exact match, EM)
+\citep{yao2023react}. These scores cannot be compared across the two tasks:
+FEVER asks for one of three fixed labels, so even a guess can be right,
+whereas HotpotQA asks for a free-text answer that must match the reference
+exactly. On both tasks, the best score came from combining ReAct with
+self-consistent CoT (CoT-SC), but in a different order: ReAct$\rightarrow$CoT-SC
+on HotpotQA (35.1, vs.\ 33.4 for CoT-SC alone) and CoT-SC$\rightarrow$ReAct
+on FEVER (64.6, vs.\ 60.4). The margins between the two orders are small
+(0.9 and 2.6 points) and reported without variance, so they do not show
+that either order is reliably better.
+
 Table~9 of \citet{schick2023toolformer} shows diminishing returns on T-REx:
 raising $k$ from 3 to 10 increases the share of examples with a call by
 15.3 percentage points (82.8\,\% to 98.1\,\%) but overall accuracy by only
