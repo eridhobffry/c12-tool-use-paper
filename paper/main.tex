@@ -106,7 +106,7 @@ they show a pattern, not the effect of a call on any single question.
 Here, ``selective'' refers to accuracy; neither paper measures what a
 call costs.
 
-The papers report scores per setting rather than per question, so
+Both papers report scores per setting rather than per question, so
 they show the net effect of tool use but not how it arises: a gain of
 20 points can come from fixing 20 answers, or from fixing 30 and
 breaking 10. \citet{reitich2026correction} separates the two with a
@@ -115,7 +115,7 @@ operation and right after it) and a corruption rate (right before,
 wrong after); the net change is their difference. Because a stronger
 baseline has more correct answers that can be corrupted, the
 correction rate needed to break even rises with baseline accuracy, so
-the same operation can help a weaker model and hurt a stronger one.
+the same operation can help a weaker baseline and hurt a stronger one.
 Neither ReAct nor Toolformer reports scores for the same questions
 with and without a call, so the corruption rate of their tool calls is
 unknown; the gains in Table~9, including our estimate of about $+2.5$

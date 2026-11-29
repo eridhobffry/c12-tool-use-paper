@@ -37,3 +37,4 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-11-25 | Grok 4.7 (Cursor) | Added the consented pointer to `docs/solutions/` and `CONCEPTS.md` at the end of the Commands section | `CLAUDE.md` |
 | 2026-11-25 | Grok 4.7 (Cursor) | Moved the fix/break and sweet-spot paragraphs to follow the selective-calling paragraph after main was fast-forwarded | Discussion (fix/break, sweet spot) |
 | 2026-11-25 | Cursor | Rephrased the second Both-papers opening | Discussion |
+| 2026-11-29 | Claude Code (Opus 5.5) | Read-only review of the four Discussion paragraphs (verbatim vs approved drafts, numbers vs Table 9 and ReAct §3.2, Reitich full text v3, git, build); applied approved fixes: restored "Both papers report", "weaker model" → "weaker baseline" per Reitich §2.1, second nesting assumption added to the outline. No new prose | Discussion (fix/break paragraph), `notes/outline.md` §5 |
