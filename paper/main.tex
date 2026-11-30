@@ -57,7 +57,69 @@ TODO
 % It counts CoT-SC samples only, not the combinations' ReAct steps or Wikipedia calls.
 % Table 2 (HotpotQA, human labels on 50 successes + 50 failures per method):
 % 6% of successful ReAct trajectories contain a hallucinated thought or fact.
-TODO
+\citet{yao2023react} let a language model alternate between thinking and
+acting, much like a student in an open-book exam who notes what is missing,
+looks it up, reads the result, and decides what to do next. Each step of a
+ReAct run consists of a thought (free text in which the model plans), an
+action (a tool call), and an observation (what the tool returns). The model
+is PaLM-540B, a language model with 540 billion parameters, used frozen: its
+weights are not updated, and it is shown the format only through a few
+hand-written example runs in the prompt (six for HotpotQA, three for FEVER).
+Both tasks are Wikipedia-based benchmarks: HotpotQA asks questions whose
+answer requires combining facts from two or more articles, and FEVER asks
+whether a claim is supported, refuted, or cannot be verified. The model sees
+only the question, so it must rely on its own knowledge or on a deliberately
+simple Wikipedia tool with three actions: search for an article, look up a
+string in it, and finish with an answer. A run stops after at most 7 steps
+on HotpotQA and 5 on FEVER. The paper reports how accurate the answers are,
+but not what a run costs: it gives no token counts, run times, or numbers of
+calls per question.
+
+Whether ReAct's tool use helps depends on the task \citep{yao2023react}.
+With PaLM-540B, ReAct beats chain-of-thought prompting (CoT) on FEVER
+(60.9 vs.\ 56.3 accuracy) but trails it on HotpotQA (27.4 vs.\ 29.4 exact
+match). Act, which uses the same tool without thoughts, scores below ReAct
+on both tasks (25.7 and 58.9), so the reasoning adds to what the tool calls
+alone achieve. The best score on each task came from combining ReAct with
+self-consistent CoT (CoT-SC), which samples 21 reasoning chains and takes
+the majority answer. Two fixed rules decide when to switch: ReAct hands
+over to CoT-SC if it gives no answer within its step limit, and CoT-SC
+hands over to ReAct if its majority answer receives fewer than half of the
+votes. ReAct$\rightarrow$CoT-SC scores best on HotpotQA (35.1, vs.\ 33.4
+for CoT-SC alone), and CoT-SC$\rightarrow$ReAct on FEVER (64.6, vs.\ 60.4);
+the authors read this as internal and external knowledge backing each other
+up. Humans make a similar choice when deciding whether to offload a task to
+an external aid, depending on how demanding it is and how they judge their
+own ability \citep{risko2016offloading}. In ReAct, however, the switch is a
+hand-set rule rather than the model's own judgment, and the paper does not
+report how often either rule fired, so it cannot show how much of the gain
+depends on when the switch happens.
+
+Both combinations reach the accuracy of CoT-SC with 21 samples using only
+3--5 CoT-SC samples \citep[Figure~2]{yao2023react}. This is sample
+efficiency, not cost efficiency: the figure counts only CoT-SC samples,
+whereas every question in ReAct$\rightarrow$CoT-SC, and every uncertain
+question in CoT-SC$\rightarrow$ReAct, also runs ReAct, with up to 7 or 5
+steps that each require a model call and usually a Wikipedia call. Total
+cost would further include tokens, run time and money, none of which the
+paper reports. The figure therefore shows that the combinations need fewer
+CoT-SC samples, not that they are cheaper overall; whether combining the
+two methods also lowers total cost remains open.
+
+Table~2 of \citet{yao2023react} shows that the tool itself can derail
+ReAct. Human annotators labelled 50 correct and 50 incorrect HotpotQA runs
+per method: in 23\,\% of ReAct's failures, a search returned nothing useful,
+and the model struggled to reformulate its search and recover. Part of this
+reflects the deliberately weak Wikipedia tool rather than tool use in
+general. Grounding in search results also brings a trade-off: no ReAct
+failure was caused by hallucination, against 56\,\% for CoT, and only
+6\,\% of its correct answers rested on hallucinated content (CoT: 14\,\%);
+but the fixed thought--action--observation structure makes ReAct less
+flexible, and reasoning errors account for 47\,\% of its failures (CoT:
+16\,\%). These include runs that repeat earlier thoughts and actions in a
+loop, issuing further calls without progress; the paper does not report
+how many. Nor does Table~2 show whether the questions with failed searches
+would have been answered correctly without the tool.
 
 \section{Toolformer: Learned Tool Use}
 \label{sec:toolformer}
@@ -70,18 +132,11 @@ TODO
 \label{sec:discussion}
 % Contribution: task-dependent gains, Table 9 reanalysis, selective calling,
 % and the missing fix/break table. Do not claim cost-effectiveness.
-Whether tool use helps depends on the task. With PaLM-540B, ReAct alone
-beats chain-of-thought prompting (CoT) on FEVER (60.9 vs.\ 56.3 accuracy)
-but falls slightly behind it on HotpotQA (27.4 vs.\ 29.4 exact match, EM)
-\citep{yao2023react}. These scores cannot be compared across the two tasks:
-FEVER asks for one of three fixed labels, so even a guess can be right,
-whereas HotpotQA asks for a free-text answer that must match the reference
-exactly. On both tasks, the best score came from combining ReAct with
-self-consistent CoT (CoT-SC), but in a different order: ReAct$\rightarrow$CoT-SC
-on HotpotQA (35.1, vs.\ 33.4 for CoT-SC alone) and CoT-SC$\rightarrow$ReAct
-on FEVER (64.6, vs.\ 60.4). The margins between the two orders are small
-(0.9 and 2.6 points) and reported without variance, so they do not show
-that either order is reliably better.
+Section~\ref{sec:react} showed that whether tool use helps depends on the
+task: ReAct alone beats CoT on FEVER but not on HotpotQA, and the best score
+on each task came from a combination, in a different order per task. The
+margins between the two orders (0.9 and 2.6 points) are reported without
+variance, so they do not show that either order is reliably better.
 
 Table~9 of \citet{schick2023toolformer} shows diminishing returns on T-REx:
 raising $k$ from 3 to 10 increases the share of examples with a call by
