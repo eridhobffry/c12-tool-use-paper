@@ -30,7 +30,16 @@
 % comparison, and finding settle; do a last pass when the discussion is stable.
 % ACL: one paragraph, at most 200 words, thesis and conclusions.
 % Cover: problem, what you compare, main finding.
-TODO
+Language-model agents increasingly decide for themselves when to call a tool,
+yet the cost of a call is rarely measured. This paper compares prompted tool use
+in ReAct with learned tool use in Toolformer, asking how tool calls affect answer
+accuracy. In both papers the gain depends on the task: ReAct beats
+chain-of-thought on fact verification but not on multi-hop question answering,
+and a calculator helps Toolformer far more than search. In Toolformer, calling
+on more examples adds little once most examples already get a call. The decision
+of when to call therefore matters more than how often. Because both papers
+report only net accuracy per setting, they show neither which answers a call
+fixes or breaks nor what a call costs in tokens, time, or money.
 \end{abstract}
 
 \section{Introduction}
@@ -39,7 +48,23 @@ TODO
 % Research question: how tool use affects accuracy in ReAct and Toolformer, and
 % how those benefits relate to call frequency and the number of samples.
 % Tokens, latency, and money are unmeasured. Do not ask whether the cost is "justified".
-TODO
+Language-model agents now run for long stretches and decide on their own when
+to call a tool, and the cost of a call varies across tools and tasks in ways
+that counting calls does not capture \citep{chen2026beyond}. For the person
+relying on such an agent, every call costs waiting time and money, and a request
+for help also costs attention; \citet{horvitz1999mixed} argued that an agent
+should weigh the expected value of acting against its costs, including the
+user's attention. A wrong weekday or a miscalculated $347 \times 89$ is the kind
+of slip a calendar or calculator call can catch, so the question is when a call
+actually improves the answer. This paper asks how tool use affects answer
+accuracy in ReAct \citep{yao2023react} and Toolformer
+\citep{schick2023toolformer}, and how these gains relate to how often the model
+calls a tool and how many samples it needs. It reads both papers under this
+question, keeps task success apart from resource cost, which neither paper
+measures, and reanalyses Toolformer's Table~9. Section~\ref{sec:background}
+defines tool use, Sections~\ref{sec:react} and~\ref{sec:toolformer} report
+ReAct and Toolformer, and Section~\ref{sec:discussion} compares what each
+actually measured.
 
 \section{Background}
 \label{sec:background}
