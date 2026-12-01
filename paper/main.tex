@@ -126,7 +126,67 @@ would have been answered correctly without the tool.
 % Self-supervised API-call annotation \citep{schick2023toolformer}.
 % Loss filter: keep a call only if it reduces LM loss. Not a correctness check
 % and not a cost measure. Evaluation allows at most one call per input.
-TODO
+\citet{schick2023toolformer} take the opposite route to ReAct: instead of
+showing a frozen model how to use tools in its prompt, they train the model
+to call tools itself. Toolformer is GPT-J, a model with 6.7 billion
+parameters, fine-tuned (its weights are updated) on web text into which
+useful tool calls have been inserted. Five tools are available: question
+answering, Wikipedia search, a calculator, a calendar, and translation. A
+call is written into the text, for example
+[Calculator(400 / 1400) $\rightarrow$ 0.29]; when the model writes the arrow,
+generation pauses, the tool runs, and its result is pasted in. ReAct is
+evaluated few-shot, with worked examples in the prompt; Toolformer is
+evaluated zero-shot, with only an instruction. How readily it calls is set
+by a decoding parameter $k$: a call starts whenever the call token is among
+the $k$ most likely next tokens, so $k=1$ calls only when a call is the
+single most likely continuation, and larger $k$ calls more often. The main
+results use $k=10$; Section~\ref{sec:discussion} shows that more calls do
+not always bring more accuracy. Unlike ReAct, which loops for up to 7 or 5
+steps and can change its next action based on what it observed, Toolformer
+makes at most one call per input, a limit the authors set so that the model
+cannot get stuck calling tools without answering. As in ReAct, the paper
+reports accuracy and how often the model calls, but not tokens, run time,
+or money.
+
+Toolformer learns when to call from its own training data
+\citep{schick2023toolformer}. Prompted with a few examples per tool, GPT-J
+proposes candidate calls in web text; each call is executed and kept only
+if inserting the call and its result lowers the model's loss on the
+following tokens, that is, makes the text that follows easier to predict,
+by at least a set threshold. The model is then fine-tuned on the text with
+the kept calls. This filter checks neither whether a result is correct nor
+what the call costs, and predictability does not always match usefulness:
+in the authors' own examples, an irrelevant Wikipedia result still lowers
+the loss (score 0.92, just below the threshold of 1.0), while a calendar
+call they judge useful scores only 0.33 and would be dropped. The authors
+argue that some remaining noise even helps, because the model learns not
+to follow every result blindly. This resembles appropriate reliance in
+human--AI decision making, where people should rely on correct advice and
+turn down incorrect advice \citep{schemmer2023appropriate}; here the model
+takes the advice and the tool gives it. The data generation is also costly:
+more than a million documents yield only a few thousand useful calculator
+calls, and when deciding whether to call, Toolformer does not take the
+computational cost of a call into account.
+
+Toolformer's results suggest that the benefit of a tool depends on how well
+it complements the model's weaknesses. Compared with the same model with
+calls disabled, the calculator raises the three math benchmarks by 23.1 to
+29.0 points and is called on 97.9\,\% of examples, whereas Wikipedia
+search, called on 99.3\,\% of questions, raises open-domain question
+answering by only 2.1 to 7.4 points \citep{schick2023toolformer}. The
+authors attribute the smaller gain partly to a simple search engine and to
+the model's inability to rephrase a query; the question-answering tool was
+switched off for these tasks because it would have made them trivial. The
+benchmarks are scored differently, so the two ranges cannot be compared
+directly, but they show that calling a tool on almost every example does
+not by itself yield a large gain. Human--AI teams show a related pattern:
+on average they outperform humans alone but fall short of the better of
+human and AI alone \citep{vaccaro2024combinations}. Toolformer reports only
+the first comparison, the model with and without its tools, never a tool
+such as the question-answering system on its own, so whether the
+combination beats its stronger part remains open. From a human-centred
+perspective, the goal is therefore complementarity rather than frequent
+assistance.
 
 \section{Discussion}
 \label{sec:discussion}
