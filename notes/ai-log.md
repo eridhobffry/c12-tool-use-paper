@@ -47,4 +47,4 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Checked Eridho's Table 4/5 numbers and Vaccaro et al. (2024) on PMC, corrected the human-AI comparison, drafted Toolformer para 3 from his points | Toolformer (para 3), refs.bib |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Page-budget advice: dropped the planned limitations paragraph (points already covered in paras 1-3) | Toolformer |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Drafted the ReAct vs. Toolformer comparison table from Eridho's row choice; cells checked against both papers | Discussion (Table 1) |
-- 2026-12-01 | Claude (Claude Code) | Checked table on main and CI page count; evidence brief for Introduction and Abstract; checked secondary sources on the always-on agents lecture (no text drafted) | Abstract, §1 Introduction
+| 2026-12-01 | Claude (Opus 5.5, project thread) | Checked table and CI page count; evidence brief for Intro/Abstract; checked secondary sources on the always-on agents lecture (no prose drafted) | Abstract, Introduction |
