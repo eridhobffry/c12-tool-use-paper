@@ -49,3 +49,4 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Drafted the ReAct vs. Toolformer comparison table from Eridho's row choice; cells checked against both papers | Discussion (Table 1) |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Checked table and CI page count; evidence brief for Intro/Abstract; checked secondary sources on the always-on agents lecture (no prose drafted) | Abstract, Introduction |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Found and checked sources for the Intro hook (Chen et al. 2026, Horvitz 1999); drafted Intro and Abstract from Eridho's answers, with claim labels, for his review | Abstract, Introduction |
+| 2026-12-02 | Claude (Opus 5.5, project thread) | Finalised Intro and Abstract from Eridho's review; one Grok Build prompt with two new bib entries (Chen 2026; Horvitz 1999, pages checked on his screenshot) | Abstract, Introduction, refs.bib |
