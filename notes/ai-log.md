@@ -43,8 +43,7 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-11-30 | Claude (Opus 5.5, project thread) | Checked Risko & Gilbert (2016) against the authors' manuscript; corrected Eridho's Table 1 / offloading argument; drafted ReAct para 2 (incl. Act sentence) from his points | ReAct (para 2), refs.bib |
 | 2026-11-30 | Claude (Opus 5.5, project thread) | Laid out Figure 2 and Table 2 evidence, corrected Eridho's arguments, drafted ReAct paras 3-4 from his points | ReAct (paras 3-4) |
 | 2026-11-30 | Claude (Opus 5.5, project thread) | Shrank the Discussion opener to point back to the ReAct section | Discussion (opener) |
-| 2026-12-01 | Claude (Opus 5.5, project thread) | Laid out evidence for the ReAct vs. Toolformer comparison table (candidate rows checked against both papers, incl. Toolformer §7 limits) | Discussion (comparison table) |
-| 2026-12-01 | Claude (Opus 5.5, project thread) | Drafted the comparison table cells (LaTeX) from Eridho's row choice, checked against both papers | Discussion (Table 1) |
 | 2026-11-30 | Claude (Opus 5.5, project thread) | Laid out Toolformer setup and loss-filter evidence, corrected Eridho's arguments, checked Schemmer et al. (2023) on arXiv, drafted Toolformer paras 1-2 from his points | Toolformer (paras 1-2), refs.bib |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Checked Eridho's Table 4/5 numbers and Vaccaro et al. (2024) on PMC, corrected the human-AI comparison, drafted Toolformer para 3 from his points | Toolformer (para 3), refs.bib |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Page-budget advice: dropped the planned limitations paragraph (points already covered in paras 1-3) | Toolformer |
+| 2026-12-01 | Claude (Opus 5.5, project thread) | Laid out evidence for the ReAct vs. Toolformer comparison table (candidate rows checked against both papers, incl. Toolformer §7 limits) | Discussion (comparison table) |
