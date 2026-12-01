@@ -192,11 +192,45 @@ assistance.
 \label{sec:discussion}
 % Contribution: task-dependent gains, Table 9 reanalysis, selective calling,
 % and the missing fix/break table. Do not claim cost-effectiveness.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.19\columnwidth}p{0.385\columnwidth}p{0.385\columnwidth}@{}}
+\toprule
+ & \textbf{ReAct} & \textbf{Toolformer} \\
+\midrule
+Learning &
+Prompted: frozen PaLM-540B, few-shot examples &
+Trained: GPT-J (6.7B) fine-tuned on self-annotated web text; zero-shot \\
+\addlinespace
+Tools &
+Wikipedia API (search, lookup) &
+QA system, Wikipedia search, calculator, calendar, translation \\
+\addlinespace
+Who decides &
+Model picks each action in a fixed thought--action--observation loop (up to 7 or 5 steps); hand-set rules switch to and from CoT-SC &
+Model, via the rank of the call token ($k=10$); at most one call per input \\
+\addlinespace
+Measured &
+Accuracy / exact match vs.\ CoT; CoT-SC samples a combination replaces &
+Task scores vs.\ the same model with calls disabled; share of examples with a call \\
+\addlinespace
+Limits &
+No tokens, time, or money; mean step count not reported; failed searches (23\,\% of failures) and reasoning errors incl.\ loops (47\,\%) &
+No tokens, time, or money; call cost ignored; no tool chaining (no chained training examples); call decision sensitive to input wording; no interactive search \\
+\bottomrule
+\end{tabular}
+\caption{ReAct \citep{yao2023react} and Toolformer \citep{schick2023toolformer} compared. Limits for Toolformer are the authors' own (\S7).}
+\label{tab:compare}
+\end{table}
+
 Section~\ref{sec:react} showed that whether tool use helps depends on the
 task: ReAct alone beats CoT on FEVER but not on HotpotQA, and the best score
 on each task came from a combination, in a different order per task. The
 margins between the two orders (0.9 and 2.6 points) are reported without
 variance, so they do not show that either order is reliably better.
+Table~\ref{tab:compare} sets the two methods side by side.
 
 Table~9 of \citet{schick2023toolformer} shows diminishing returns on T-REx:
 raising $k$ from 3 to 10 increases the share of examples with a call by
