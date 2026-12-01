@@ -50,4 +50,3 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Wrote session handoff incl. how the always-on agents lecture could motivate the Intro/Conclusion (source not verified) | Planning (Intro, Conclusion) |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Drafted the ReAct vs. Toolformer comparison table from Eridho's row choice; cells checked against both papers | Discussion (Table 1) |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Reviewed the compiled comparison table; suggested ragged-right columns (array package) | Discussion (Table 1), preamble |
-| 2026-12-01 | Claude (Opus 5.5, project thread) | Reviewed the compiled comparison table; suggested ragged-right columns (array package) | Discussion (Table 1), preamble |
