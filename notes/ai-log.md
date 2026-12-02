@@ -47,5 +47,11 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Checked Eridho's Table 4/5 numbers and Vaccaro et al. (2024) on PMC, corrected the human-AI comparison, drafted Toolformer para 3 from his points | Toolformer (para 3), refs.bib |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Page-budget advice: dropped the planned limitations paragraph (points already covered in paras 1-3) | Toolformer |
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Drafted the ReAct vs. Toolformer comparison table from Eridho's row choice; cells checked against both papers | Discussion (Table 1) |
+| 2026-12-01 | Claude (Opus 5.5, project thread) | Reviewed the compiled comparison table; suggested ragged-right columns (array package) | Discussion (Table 1), preamble |
+| 2026-12-01 | Claude (Opus 5.5, project thread) | Checked table and CI page count; evidence brief for Intro/Abstract; checked secondary sources on the always-on agents lecture (no prose drafted) | Abstract, Introduction |
+| 2026-12-01 | Claude (Opus 5.5, project thread) | Found and checked sources for the Intro hook (Chen et al. 2026, Horvitz 1999); drafted Intro and Abstract from Eridho's answers, with claim labels, for his review | Abstract, Introduction |
+| 2026-12-02 | Claude (Opus 5.5, project thread) | Finalised Intro and Abstract from Eridho's review; one Grok Build prompt with two new bib entries (Chen 2026; Horvitz 1999, pages checked on his screenshot) | Abstract, Introduction, refs.bib |
 | 2026-12-02 | Claude (Opus 5.5, project thread) | Inserted approved abstract and introduction (Chen 2026, Horvitz 1999) | Abstract, Introduction, refs.bib |
 | 2026-12-02 | Claude (Opus 5.5, project thread) | Reviewed Eridho's Conclusion points (holds/wrong/missing), drafted Conclusion from them, checked SEP entry; prompt for Background drop + table ragged-right | Introduction, Discussion, Conclusion, Table 1, refs.bib |
+| 2026-12-02 | Claude (Opus 5.5, project thread) | Drafted the AI Disclosure from the full ai-log for Eridho's review | AI Disclosure |
+| 2026-12-02 | Grok Build | Inserted the AI Disclosure and \raggedbottom; added missing log rows | AI Disclosure, preamble, `notes/ai-log.md` |
