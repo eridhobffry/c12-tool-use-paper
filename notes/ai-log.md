@@ -49,3 +49,4 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-12-01 | Claude (Opus 5.5, project thread) | Drafted the ReAct vs. Toolformer comparison table from Eridho's row choice; cells checked against both papers | Discussion (Table 1) |
 | 2026-12-02 | Claude (Opus 5.5, project thread) | Inserted approved abstract and introduction (Chen 2026, Horvitz 1999) | Abstract, Introduction, refs.bib |
 | 2026-12-02 | Claude (Opus 5.5, project thread) | Checked Abstract+Intro on main; evidence brief for Conclusion; Background drop options (no text written) | Background, Conclusion |
+| 2026-12-02 | Claude (Opus 5.5, project thread) | Drafted the AI Disclosure from the full ai-log for Eridho's review | AI Disclosure |
