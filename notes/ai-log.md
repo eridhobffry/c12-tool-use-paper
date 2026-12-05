@@ -55,3 +55,4 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-12-02 | Claude (Opus 5.5, project thread) | Reviewed Eridho's Conclusion points (holds/wrong/missing), drafted Conclusion from them, checked SEP entry; prompt for Background drop + table ragged-right | Introduction, Discussion, Conclusion, Table 1, refs.bib |
 | 2026-12-02 | Claude (Opus 5.5, project thread) | Drafted the AI Disclosure from the full ai-log for Eridho's review | AI Disclosure |
 | 2026-12-02 | Grok Build | Inserted the AI Disclosure and \raggedbottom; added missing log rows | AI Disclosure, preamble, `notes/ai-log.md` |
+| 2026-12-05 | Claude (Opus 5.5, project thread) | Built 20-minute talk deck (17 slides + 3 backup, speaker notes with timing) from the paper on main; numbers re-checked against ReAct Tables 1-2 and Toolformer Tables 9-10. Deck in project files, not in repo | Presentation (no paper change) |
