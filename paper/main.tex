@@ -15,8 +15,6 @@
 \usepackage{booktabs}
 \usepackage{array}
 
-% Placeholder title in Title Case. Eridho can replace it.
-% The dropped question ("when does tool use pay off?") stays out of the title.
 \title{How Tool Use Affects Accuracy in ReAct and Toolformer}
 
 \author{Eridho Rollian \\
@@ -37,9 +35,10 @@ yet the cost of a call is rarely measured. This paper compares prompted tool use
 in ReAct with learned tool use in Toolformer, asking how tool calls affect answer
 accuracy. In both papers the gain depends on the task: ReAct beats
 chain-of-thought on fact verification but not on multi-hop question answering,
-and a calculator helps Toolformer far more than search. In Toolformer, calling
-on more examples adds little once most examples already get a call. The decision
-of when to call therefore matters more than how often. Because both papers
+and in Toolformer, a calculator adds 23 to 29 points on math, whereas search,
+though called on almost every question, adds only 2 to 7 on question answering. In Toolformer, calling
+on more examples adds little once most examples already get a call. This suggests that, once calls are frequent, the decision of when to call
+matters more than how often. Because both papers
 report only net accuracy per setting, they show neither which answers a call
 fixes or breaks nor what a call costs in tokens, time, or money.
 \end{abstract}
@@ -88,7 +87,9 @@ weights are not updated, and it is shown the format only through a few
 hand-written example runs in the prompt (six for HotpotQA, three for FEVER).
 Both tasks are Wikipedia-based benchmarks: HotpotQA asks questions whose
 answer requires combining facts from two or more articles, and FEVER asks
-whether a claim is supported, refuted, or cannot be verified. The model sees
+whether a claim is supported, refuted, or cannot be verified. I use only these two of ReAct's four benchmarks, because the other two
+(ALFWorld and WebShop) cannot be solved without acting and so have no
+baseline without tools. The model sees
 only the question, so it must rely on its own knowledge or on a deliberately
 simple Wikipedia tool with three actions: search for an article, look up a
 string in it, and finish with an answer. A run stops after at most 7 steps
@@ -206,7 +207,7 @@ human and AI alone \citep{vaccaro2024combinations}. Toolformer reports only
 the first comparison, the model with and without its tools, never a tool
 such as the question-answering system on its own, so whether the
 combination beats its stronger part remains open. From a human-centred
-perspective, the goal is therefore complementarity rather than frequent
+perspective, this suggests aiming for complementarity rather than frequent
 assistance.
 
 \section{Discussion}
@@ -217,7 +218,7 @@ assistance.
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\columnwidth}>{\raggedright\arraybackslash}p{0.385\columnwidth}>{\raggedright\arraybackslash}p{0.385\columnwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.18\columnwidth}>{\raggedright\arraybackslash}p{0.385\columnwidth}>{\raggedright\arraybackslash}p{0.385\columnwidth}@{}}
 \toprule
  & \textbf{ReAct} & \textbf{Toolformer} \\
 \midrule
@@ -253,7 +254,9 @@ margins between the two orders (0.9 and 2.6 points) are reported without
 variance, so they do not show that either order is reliably better.
 Table~\ref{tab:compare} sets the two methods side by side.
 
-Table~9 of \citet{schick2023toolformer} shows diminishing returns on T-REx:
+Table~9 of \citet{schick2023toolformer} shows diminishing returns on T-REx,
+where Wikipedia search is disabled, so almost all calls go to the
+question-answering tool:
 raising $k$ from 3 to 10 increases the share of examples with a call by
 15.3 percentage points (82.8\,\% to 98.1\,\%) but overall accuracy by only
 0.6 points (52.9 to 53.5). At the same time, accuracy falls both on examples
@@ -316,13 +319,13 @@ latency and token cost.
 % Main messages, implications, limitations.
 Across both papers, the benefit of tool use depends on the task, and in
 Toolformer more calls add little once most examples already get one; the
-decision of when to call therefore matters more than how often. Deciding
+decision of when to call thus appears to matter more than how often. Deciding
 when to call is a problem of bounded rationality: an agent with limited
 time and resources must judge when further information is worth acquiring
-\citep{wheeler2024bounded}. As agents act more autonomously, this extends
+\citep{wheeler2024bounded}. As agents act more autonomously, this follows
 the principle of \citet{horvitz1999mixed} to weigh the expected value of an
-action against its costs, so selective calling may matter for the user's
-autonomy as well as for computation. This paper covers only two studies
+action against its costs, including the user's attention, so selective
+calling may matter for the user as well as for computation. This paper covers only two studies
 from 2023 with older models and runs no experiment of its own. Net accuracy
 also hides which answers a call fixes or breaks, so paired per-question
 outcomes and measured costs are needed. Finally, neither study tests
@@ -347,7 +350,9 @@ and I reviewed and revised each draft. This applies to all parts of the
 body: Abstract, Introduction, Sections~\ref{sec:react}
 to~\ref{sec:conclusion}, and Table~\ref{tab:compare}. The research
 question, the choice of arguments, and the Table~9 reanalysis
-(composition effect and the estimate of about $+2.5$ points) are mine.
+(composition effect and the estimate of about $+2.5$ points) are mine;
+Claude, ChatGPT, and Grok~4.7 helped me test this reanalysis and checked
+its arithmetic, and Claude reviewed the finished paper before submission.
 ChatGPT (OpenAI) was used to discuss the research question and the cost
 concepts early on, and to brainstorm the points of the Conclusion.
 Grok~4.7 and Composer (in Cursor, later Grok Build) inserted approved
@@ -356,7 +361,6 @@ and ideation notes; apart from rewording one sentence in the
 Discussion, they wrote no paper prose. I take responsibility for all
 content.
 
-\nocite{*} % lists all refs.bib entries; remove once you cite with \citet/\citep
 \bibliography{refs}
 
 \end{document}

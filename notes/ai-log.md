@@ -55,3 +55,5 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2026-12-02 | Claude (Opus 5.5, project thread) | Reviewed Eridho's Conclusion points (holds/wrong/missing), drafted Conclusion from them, checked SEP entry; prompt for Background drop + table ragged-right | Introduction, Discussion, Conclusion, Table 1, refs.bib |
 | 2026-12-02 | Claude (Opus 5.5, project thread) | Drafted the AI Disclosure from the full ai-log for Eridho's review | AI Disclosure |
 | 2026-12-02 | Grok Build | Inserted the AI Disclosure and \raggedbottom; added missing log rows | AI Disclosure, preamble, `notes/ai-log.md` |
+| 2026-12-05 | Claude (Opus 5.5, project thread) | Pre-submission review: checked all numbers against both PDFs, bib, Abstract vs body, AI Disclosure; ranked fixes; 20 likely questions; talk plan. No new prose beyond the fix wording | Abstract, ReAct, Discussion, Conclusion, AI Disclosure, refs.bib |
+| 2026-12-05 | Grok Build | Inserted the approved final fixes; ran make check | Abstract, ReAct, Discussion, Conclusion, AI Disclosure, refs.bib |
