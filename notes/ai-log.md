@@ -67,3 +67,4 @@ Feeds the AI Disclosure section. One line per use: date | tool | task | section/
 | 2027-01-01 | Claude (Opus 5.6, project thread) | Made a 30-second animated draft video (script, 3D animation, AI voice, sound) for the talk | Talk slide 7 (draft, not in the deck yet), paper unchanged |
 | 2027-01-01 | Claude (Opus 5.6, project thread) | Replaced the YouTube video on slide 7 with the robot video, rewrote that note, moved the times, credited the AI video on the Sources slide | Talk slides 7 and 21, notes, paper unchanged |
 | 2027-01-02 | Claude (Opus 5.6, project thread) | Explained talk examples and the Table 9 estimate with paper sections, added the table numbers to the source line | Talk slide 13 source line, paper unchanged |
+| 2027-01-02 | Claude (Opus 5.6, project thread) | Wrote a study note and NotebookLM prompts on four talk examples | Talk preparation only, paper unchanged |
